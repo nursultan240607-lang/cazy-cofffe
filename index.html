@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Café</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f4f1ea; 
+            line-height: 1.6;
+        }
+
+        header { 
+            background: #6b4f3a; 
+            color: white; 
+            text-align: center; 
+            padding: 20px; 
+        }
+
+        nav { 
+            background: #cbb294; 
+            text-align: center; 
+            padding: 15px; 
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a { 
+            margin: 0 15px; 
+            color: #3b2f2f; 
+            text-decoration: none; 
+            font-weight: bold; 
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #6b4f3a;
+        }
+
+        .hero { 
+            height: 400px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            color: white; 
+            font-size: 48px; 
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        section { 
+            padding: 50px 30px; 
+            max-width: 1000px; 
+            margin: auto; 
+        }
+
+        section:nth-child(even) {
+            background: white;
+        }
+
+        h2 {
+            color: #6b4f3a;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        .btn {
+            background: #6b4f3a; 
+            padding: 12px 24px; 
+            color: white;
+            text-decoration: none; 
+            border-radius: 8px; 
+            display: inline-block;
+            margin-top: 20px; 
+            cursor: pointer; 
+            transition: 0.3s;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn:hover { 
+            background: #8b6547; 
+            transform: translateY(-2px);
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 12px;
+            margin: 30px 0;
+            display: block;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            background: #f4f1ea;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-item h3 {
+            color: #6b4f3a;
+            margin-bottom: 10px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .menu-item { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item h3 {
+            color: #6b4f3a;
+            margin-bottom: 10px;
+        }
+
+        .menu-item img { 
+            width: 100%; 
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px; 
+            margin-top: 15px; 
+        }
+
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        .contact-info b {
+            color: #6b4f3a;
+        }
+
+        footer { 
+            background: #6b4f3a; 
+            color: white; 
+            text-align: center; 
+            padding: 20px; 
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                font-size: 32px;
+                height: 300px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cozy Café</h1>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME SECTION -->
+<section id="home">
+    <div class="hero">
+        <img src="coffee5.jpeg" alt="Coffee Cup">
+        <span>Welcome to Cozy Café!</span>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <h2 id="titleText">Enjoy the Best Coffee in Town</h2>
+        <p style="font-size: 18px; max-width: 700px; margin: 20px auto;">
+            Welcome to Cozy Café — a warm and friendly place where you can enjoy fresh coffee, 
+            delicious desserts, and perfect atmosphere.
+        </p>
+        <button class="btn" onclick="learnMore()">Learn More</button>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+    <h2>About Cozy Café</h2>
+    
+    <h3 style="color: #6b4f3a; margin-top: 30px;">Our Story</h3>
+    <p style="font-size: 18px;">
+        Cozy Café was opened in 2010 with one simple dream — to create a perfect place for coffee lovers.
+    </p>
+
+    <img src="coffee2.jpg" alt="Coffee Shop Interior" class="about-image">
+
+    <p style="font-size: 18px; margin-top: 20px;">
+        Our café uses only fresh beans and homemade ingredients. 
+        Every dessert and every cup of coffee is made with warmth and care.
+    </p>
+
+    <h3 style="color: #6b4f3a; margin-top: 40px;">Why People Love Us</h3>
+    
+    <div class="features">
+        <div class="feature-item">
+            <h3>☕ Fresh Roasted Coffee</h3>
+            <p>We roast our beans daily for the freshest taste</p>
+        </div>
+        <div class="feature-item">
+            <h3>🏠 Beautiful Interior</h3>
+            <p>Cozy atmosphere perfect for work or relaxation</p>
+        </div>
+        <div class="feature-item">
+            <h3>😊 Friendly Baristas</h3>
+            <p>Our team is passionate about great service</p>
+        </div>
+        <div class="feature-item">
+            <h3>🍰 Homemade Desserts</h3>
+            <p>Fresh pastries and treats made in-house daily</p>
+        </div>
+    </div>
+</section>
+
+<!-- MENU SECTION -->
+<section id="menu">
+    <h2>Our Menu</h2>
+    <p style="font-size: 18px;">Discover our selection of carefully crafted coffee drinks</p>
+
+    <div class="menu-grid">
+        <div class="menu-item">
+            <h3>Cappuccino — $3.50</h3>
+            <p>Classic creamy cappuccino with perfectly steamed milk and rich espresso.</p>
+            <img src="coffee3.jpg" alt="Cappuccino">
+        </div>
+
+        <div class="menu-item">
+            <h3>Latte — $3.90</h3>
+            <p>Smooth coffee with steamed milk, creating a perfect balance of flavors.</p>
+            <img src="coffee4.jpg" alt="Latte">
+        </div>
+
+        <div class="menu-item">
+            <h3>Caramel Macchiato — $4.20</h3>
+            <p>Sweet caramel flavor combined with bold espresso for a delightful treat.</p>
+            <img src="coffee3.jpg" alt="Caramel Macchiato">
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p style="font-size: 18px;">We'd love to hear from you! Visit us or get in touch.</p>
+
+    <div class="contact-info">
+        <p><b>Address:</b> 160th block, 39th street</p>
+        <p><b>Phone:</b> +7 706 656 9696</p>
+        <p><b>Email:</b> cozycafe@gmail.com</p>
+        <p><b>Opening Hours:</b> 8:00 AM — 10:00 PM</p>
+    </div>
+</section>
+
+<footer>© 2025 Cozy Café</footer>
+
+<script>
+// Smooth fade-in title
+window.onload = () => {
+    const title = document.getElementById("titleText");
+    title.style.opacity = 0;
+    title.style.transition = "opacity 2s";
+    setTimeout(() => { title.style.opacity = 1; }, 300);
+};
+
+// Button interaction
+function learnMore() {
+    alert("Welcome! Explore our menu and discover the best coffee in town.");
+}
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
